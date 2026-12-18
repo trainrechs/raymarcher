@@ -22,11 +22,7 @@ typedef struct {
 /* --- vec3 --- */
 
 static inline vec3 vec3_new(double x, double y, double z) {
-    vec3 r;
-    r.x = x;
-    r.y = y;
-    r.z = z;
-    return r;
+    return (vec3){x, y, z};
 }
 
 static inline vec3 vec3_add(vec3 a, vec3 b) {
@@ -66,10 +62,7 @@ static inline vec3 vec3_max(vec3 a, vec3 b) {
 /* --- vec2 --- */
 
 static inline vec2 vec2_new(double x, double y) {
-    vec2 r;
-    r.x = x;
-    r.y = y;
-    return r;
+    return (vec2){x, y};
 }
 
 static inline vec2 vec2_add(vec2 a, vec2 b) {

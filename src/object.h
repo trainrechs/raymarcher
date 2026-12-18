@@ -42,9 +42,22 @@ typedef struct {
     material material;
 } sdf_object;
 
+/* A distance plus the material of the surface that distance belongs to. */
+typedef struct {
+    double dist;
+    material mat;
+} sdf_sample;
+
 double sd_sphere(vec3 p, const shape_params *params);
 double sd_plane(vec3 p, const shape_params *params);
 double sd_box(vec3 p, const shape_params *params);
 double sd_box_frame(vec3 p, const shape_params *params);
+
+sdf_object object_sphere(vec3 center, double radius, material mat);
+sdf_object object_plane(vec3 point, vec3 normal, material mat);
+sdf_object object_box(vec3 center, vec3 half_extents, material mat);
+sdf_object object_box_frame(vec3 center, vec3 half_extents, double thickness, material mat);
+
+sdf_sample object_sample(const sdf_object *obj, vec3 p);
 
 #endif

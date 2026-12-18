@@ -38,3 +38,39 @@ double sd_box_frame(vec3 p, const shape_params *params) {
 
     return fmin(fmin(d1, d2), d3);
 }
+
+sdf_object object_sphere(vec3 center, double radius, material mat) {
+    return (sdf_object){
+        .eval = sd_sphere,
+        .params = { .sphere = { .center = center, .radius = radius } },
+        .material = mat,
+    };
+}
+
+sdf_object object_plane(vec3 point, vec3 normal, material mat) {
+    return (sdf_object){
+        .eval = sd_plane,
+        .params = { .plane = { .normal = vec3_normalize(normal), .point = point } },
+        .material = mat,
+    };
+}
+
+sdf_object object_box(vec3 center, vec3 half_extents, material mat) {
+    return (sdf_object){
+        .eval = sd_box,
+        .params = { .box = { .center = center, .half_extents = half_extents } },
+        .material = mat,
+    };
+}
+
+sdf_object object_box_frame(vec3 center, vec3 half_extents, double thickness, material mat) {
+    return (sdf_object){
+        .eval = sd_box_frame,
+        .params = { .box_frame = { .center = center, .half_extents = half_extents, .thickness = thickness } },
+        .material = mat,
+    };
+}
+
+sdf_sample object_sample(const sdf_object *obj, vec3 p) {
+    return (sdf_sample){ .dist = obj->eval(p, &obj->params), .mat = obj->material };
+}
